@@ -1,0 +1,568 @@
+Character counter tool
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Character Counter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #3a86ff;
+            --secondary-color: #8338ec;
+            --success-color: #06d6a0;
+            --warning-color: #ffbe0b;
+            --danger-color: #ef476f;
+            --text-color: #333;
+            --light-text: #777;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --border-color: #e1e5eb;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            --primary-color: #5a9cff;
+            --secondary-color: #9d5cff;
+            --success-color: #0ce8b0;
+            --warning-color: #ffd166;
+            --danger-color: #ff6b8b;
+            --text-color: #f1f3f5;
+            --light-text: #adb5bd;
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --border-color: #343a40;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: var(--transition);
+            padding-bottom: 40px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            margin-bottom: 2.5rem;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            border-radius: 50px;
+            width: 60px;
+            height: 32px;
+            position: relative;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 0 5px;
+            transition: var(--transition);
+        }
+
+        .theme-toggle span {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            left: 4px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .dark-mode .theme-toggle span {
+            left: 32px;
+        }
+
+        .theme-toggle i {
+            font-size: 0.9rem;
+            color: #ffd700;
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Card Styling */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .card-title i {
+            font-size: 1.2rem;
+        }
+
+        /* Platform Selector */
+        .platform-selector {
+            margin-bottom: 1.5rem;
+        }
+
+        select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2em;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        }
+
+        .platform-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.8rem;
+            font-size: 0.9rem;
+            color: var(--light-text);
+        }
+
+        /* Text Area */
+        .textarea-container {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            padding: 1.2rem;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+            transition: var(--transition);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(58, 134, 255, 0.2);
+        }
+
+        /* Counters */
+        .counters {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .counter {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+            background-color: rgba(58, 134, 255, 0.08);
+            border: 1px solid var(--border-color);
+        }
+
+        .counter-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            transition: var(--transition);
+        }
+
+        .counter-label {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            font-weight: 500;
+        }
+
+        .remaining.warning {
+            color: var(--warning-color);
+        }
+
+        .remaining.danger {
+            color: var(--danger-color);
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 0.9rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+        }
+
+        .copy-btn {
+            background-color: var(--success-color);
+            color: white;
+        }
+
+        .copy-btn:hover {
+            background-color: #05c190;
+            transform: translateY(-2px);
+        }
+
+        .clear-btn {
+            background-color: var(--danger-color);
+            color: white;
+        }
+
+        .clear-btn:hover {
+            background-color: #e63956;
+            transform: translateY(-2px);
+        }
+
+        /* Educational Content */
+        .intro-content {
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .intro-content p {
+            margin-bottom: 1rem;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-top: 2.5rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.2rem;
+        }
+
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 0.6rem;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        /* Ad Placeholder */
+        .ad-container {
+            margin: 2rem 0;
+            text-align: center;
+            padding: 1.5rem;
+            background-color: rgba(0, 0, 0, 0.03);
+            border-radius: 8px;
+            border: 1px dashed var(--border-color);
+        }
+
+        .dark-mode .ad-container {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .ad-label {
+            font-size: 0.8rem;
+            color: var(--light-text);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .counters {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+           
+            .counter-value {
+                font-size: 1.8rem;
+            }
+           
+            .button-group {
+                flex-direction: column;
+            }
+           
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--light-text);
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+            z-index: 1000;
+            font-weight: 500;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1><i class="fas fa-hashtag"></i> Social Media Character Counter</h1>
+                <button class="theme-toggle" id="themeToggle">
+                    <span><i class="fas fa-sun"></i></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column: Tool Interface -->
+            <div class="tool-section">
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-edit"></i> Content Editor</h2>
+                   
+                    <!-- Platform Selector -->
+                    <div class="platform-selector">
+                        <label for="platformSelect">Select Platform:</label>
+                        <select id="platformSelect">
+                            <option value="instagram-bio">Instagram Bio</option>
+                            <option value="instagram-caption">Instagram Caption</option>
+                            <option value="facebook-post">Facebook Post</option>
+                            <option value="whatsapp-status">WhatsApp Status</option>
+                            <option value="twitter" selected>Twitter/X</option>
+                            <option value="telegram">Telegram</option>
+                            <option value="youtube-title">YouTube Title</option>
+                            <option value="youtube-description">YouTube Description</option>
+                            <option value="linkedin">LinkedIn Post</option>
+                        </select>
+                        <div class="platform-info">
+                            <span id="platformLimit">Limit: 280 characters</span>
+                            <span id="platformRecommendation">Recommended: 240-280 characters</span>
+                        </div>
+                    </div>
+                   
+                    <!-- Text Area -->
+                    <div class="textarea-container">
+                        <textarea id="textInput" placeholder="Start typing your content here..."></textarea>
+                    </div>
+                   
+                    <!-- Counters -->
+                    <div class="counters">
+                        <div class="counter">
+                            <div class="counter-value" id="charCount">0</div>
+                            <div class="counter-label">Characters</div>
+                        </div>
+                        <div class="counter">
+                            <div class="counter-value" id="wordCount">0</div>
+                            <div class="counter-label">Words</div>
+                        </div>
+                        <div class="counter">
+                            <div class="counter-value" id="remainingCount">280</div>
+                            <div class="counter-label" id="remainingLabel">Remaining</div>
+                        </div>
+                    </div>
+                   
+                    <!-- Action Buttons -->
+                    <div class="button-group">
+                        <button class="copy-btn" id="copyBtn">
+                            <i class="fas fa-copy"></i> Copy Text
+                        </button>
+                        <button class="clear-btn" id="clearBtn">
+                            <i class="fas fa-trash-alt"></i> Clear All
+                        </button>
+                    </div>
+                </div>
+               
+                <!-- Ad Placeholder -->
+                <div class="ad-container">
+                    <div class="ad-label">Advertisement</div>
+                    <p>Advertisement placeholder - This space is available for ads</p>
+                </div>
+            </div>
+           
+            <!-- Right Column: Educational Content -->
+            <div class="info-section">
+                <!-- Introduction -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-info-circle"></i> About This Tool</h2>
+                    <div class="intro-content">
+                        <p>This character counter helps you optimize your social media content for different platforms. Each platform has specific character limits that affect how your content is displayed to your audience.</p>
+                        <p>Write your content in the editor, select your target platform, and get real-time feedback on your character count, word count, and remaining characters.</p>
+                        <p>Stay within the recommended limits to ensure your content looks great and engages your audience effectively.</p>
+                    </div>
+                </div>
+               
+                <!-- Platform Limits Information -->
+                <div class="card">
+                    <h2 class="card-title"><i class="fas fa-list-alt"></i> Platform Limits</h2>
+                    <div class="platform-limits-info">
+                        <p>Each social media platform has different character constraints:</p>
+                        <ul style="padding-left: 1.5rem; margin-top: 0.8rem;">
+                            <li><strong>Twitter/X:</strong> 280 characters for most posts</li>
+                            <li><strong>Instagram Bio:</strong> 150 characters</li>
+                            <li><strong>Instagram Caption:</strong> 2,200 characters</li>
+                            <li><strong>Facebook Post:</strong> 63,206 characters</li>
+                            <li><strong>LinkedIn Post:</strong> 3,000 characters</li>
+                            <li><strong>YouTube Title:</strong> 100 characters</li>
+                            <li><strong>YouTube Description:</strong> 5,000 characters</li>
+                            <li><strong>WhatsApp Status:</strong> 139 characters</li>
+                            <li><strong>Telegram:</strong> 4,096 characters per message</li>
+                        </ul>
+                    </div>
+                </div>
+               
+                <!-- FAQ Section -->
+                <div class="card faq-section">
+                    <h2 class="card-title"><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+                    <div class="faq-item">
+                        <div class="faq-question">Why are character limits important?</div>
+                        <p>Character limits ensure your content displays properly without truncation. They also encourage concise, impactful messaging that performs better on social media.</p>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">What happens if I exceed the limit?</div>
+                        <p>On most platforms, text beyond the limit will be truncated with "..." or won't be published at all. The counter will turn red when you exceed the limit.</p>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">Can I use the same content across platforms?</div>
+                        <p>You can, but it's best to optimize for each platform's specific limits and audience expectations. This tool helps you tailor your content accordingly.</p>
+                    </div>
+                </div>
+               
+                <!-- Ad Placeholder -->
+                <div class="ad-container">
+                    <div class="ad-label">Advertisement</div>
+                    <p>Advertisement placeholder - This space is available for ads</p>
+                </div>
+            </div>
+        </div>
+       
+        <!-- Footer -->
+        <footer>
+            <p>Social Media Character Counter &copy; 2025 | A tool for content creators and marketers by typelyfix</p>
+        </footer>
+    </div>
+   
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Text copied to clipboard!</div>
+
+    <script>
+        // Platform limits configuration
+        const platformLimits = {
+            'instagram-bio': { limit: 150, recommendation: '120-150 characters' },
+            'instagram-caption': { limit: 2200, recommendation: '150-300 characters' },
+            'facebook-post': { limit: 63206, recommendation: '80-150 characters' },
+            'whatsapp-status': { limit: 139, recommendation: '100-139 characters' },
+            'twitter': { limit: 280, recommendation: '240-280 characters' },
+            'telegram': { limit: 4096, recommendation: '100-500 characters' },
+            'youtube-title': { limit: 100, recommendation: '60-70 characters' },
+            'youtube-description': { limit: 5000, recommendation: '100-500 characters' },
+            'linkedin': { limit: 3000, recommendation: '100-300 characters' }
+        };
+
+        // DOM Elements
+        const textInput = document.getElementById('textInput');
+        const platformSelect = document.getElementById('platformSelect');
+        const platformLimit = document.getElementById('platformLimit');
+        const platformRecommendation = document.getElementById('platformRecommendation');
+        const charCount = document.getElementById('charCount');
